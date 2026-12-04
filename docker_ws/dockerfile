@@ -25,6 +25,14 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y \
     ros-jazzy-tf2-ros \
     ros-jazzy-tf2-tools \
     ros-jazzy-ros-gz \
+    ros-jazzy-navigation2 \
+    ros-jazzy-nav2-bringup \
+    ros-jazzy-turtlebot3 \
+    ros-jazzy-turtlebot3-simulations \
+    ros-jazzy-slam-toolbox \
+    ros-jazzy-py-trees \
+    ros-jazzy-py-trees-ros \
+    ros-jazzy-teleop-twist-keyboard \
     ros-jazzy-joint-state-publisher \
     ros-jazzy-joint-state-publisher-gui \
     ros-jazzy-xacro\
@@ -44,6 +52,7 @@ RUN groupadd --gid $USER_GID $USERNAME \
 
 ENV XDG_RUNTIME_DIR=/tmp/runtime-$USERNAME
 ENV NVIDIA_DRIVER_CAPABILITIES=all
+ENV TURTLEBOT3_MODEL=burger
 
 USER $USERNAME
 RUN echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
