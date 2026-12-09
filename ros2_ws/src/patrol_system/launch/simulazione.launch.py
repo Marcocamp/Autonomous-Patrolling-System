@@ -4,10 +4,9 @@ from launch import LaunchDescription
 from launch.actions import IncludeLaunchDescription, SetEnvironmentVariable
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 
-BASE = os.path.expanduser('~/Desktop/ros2_ws/src/patrol_system')
-
 
 def generate_launch_description():
+    BASE = get_package_share_directory('patrol_system')
     gazebo_dir = get_package_share_directory('turtlebot3_gazebo')
     ros_gz_dir = get_package_share_directory('ros_gz_sim')
     resource_path = os.pathsep.join([
