@@ -35,7 +35,12 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y \
     ros-jazzy-teleop-twist-keyboard \
     ros-jazzy-joint-state-publisher \
     ros-jazzy-joint-state-publisher-gui \
-    ros-jazzy-xacro\
+    ros-jazzy-xacro \
+    ros-jazzy-slam-toolbox \
+    ros-jazzy-nav2-minimal-tb\* \
+    ros-jazzy-turtlebot3 \
+    ros-jazzy-turtlebot3-msgs \
+    ros-jazzy-turtlebot3-bringup \
     && rm -rf /var/lib/apt/lists/*
 
 # Elimina l'utente con lo stesso UID se esiste 
