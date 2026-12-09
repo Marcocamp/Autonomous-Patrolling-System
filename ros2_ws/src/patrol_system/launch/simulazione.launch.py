@@ -1,4 +1,6 @@
 import os
+
+import yaml
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import IncludeLaunchDescription, SetEnvironmentVariable
@@ -7,32 +9,24 @@ from launch.launch_description_sources import PythonLaunchDescriptionSource
 
 def generate_launch_description():
     BASE = get_package_share_directory('patrol_system')
-    gazebo_dir = get_package_share_directory('turtlebot3_gazebo')
-    ros_gz_dir = get_package_share_directory('ros_gz_sim')
-    resource_path = os.pathsep.join([
-        os.path.join(BASE, 'models'),
-        os.path.join(gazebo_dir, 'models'),
-    ])
+    sim_dir = get_package_share_directory('patrol_robot_simulation')
+
+    # Posa di spawn = waypoint di ricarica (WP1) da config/waypoints.yaml
+    with open(os.path.join(BASE, 'config', 'waypoints.yaml')) as f:
+        cfg = yaml.safe_load(f)
+    start = next(w for w in cfg['waypoints'] if w['name'] == cfg['charging_waypoint'])
+
     return LaunchDescription([
-        SetEnvironmentVariable('GZ_SIM_RESOURCE_PATH', resource_path),
+        SetEnvironmentVariable('GZ_SIM_RESOURCE_PATH', os.path.join(BASE, 'models')),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
-                os.path.join(ros_gz_dir, 'launch', 'gz_sim.launch.py')),
+                os.path.join(sim_dir, 'launch', 'gz_sim.launch.py')),
             launch_arguments={
-                'gz_args': '-r ' + os.path.join(BASE, 'worlds', 'magazzino.sdf'),
-            }.items(),
-        ),
-        IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(
-                os.path.join(gazebo_dir, 'launch', 'robot_state_publisher.launch.py')),
-            launch_arguments={'use_sim_time': 'true'}.items(),
-        ),
-        IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(
-                os.path.join(gazebo_dir, 'launch', 'spawn_turtlebot3.launch.py')),
-            launch_arguments={
-                'x_pose': '-1.00',
-                'y_pose': '9.22',
+                'world': os.path.join(BASE, 'worlds', 'magazzino.sdf'),
+                # Ignorati finche' gz_sim.launch.py non dichiara x, y, yaw.
+                'x': str(start['x']),
+                'y': str(start['y']),
+                'yaw': str(start['yaw']),
             }.items(),
         ),
     ])

@@ -13,7 +13,7 @@ def generate_launch_description():
             PythonLaunchDescriptionSource(
                 os.path.join(nav2_dir, 'launch', 'localization_launch.py')),
             launch_arguments={
-                'map': os.path.join(BASE, 'maps', 'dqn_stage2_prova.yaml'),
+                'map': os.path.join(BASE, 'maps', 'magazzino.yaml'),
                 'params_file': os.path.join(BASE, 'config', 'nav2_params.yaml'),
                 'use_sim_time': 'true',
             }.items(),
