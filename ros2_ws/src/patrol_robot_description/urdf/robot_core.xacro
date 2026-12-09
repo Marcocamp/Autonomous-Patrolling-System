@@ -1,0 +1,142 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <material name="slate_dark">
+        <color rgba="0.18 0.21 0.25 1.0"/>
+    </material>
+
+    <material name="steel_grey">
+        <color rgba="0.55 0.58 0.62 1.0"/>
+    </material>
+
+    <material name="rubber_black">
+        <color rgba="0.10 0.10 0.11 1.0"/>
+    </material>
+
+    <material name="patrol_amber">
+        <color rgba="0.95 0.62 0.10 1.0"/>
+    </material>
+
+    <material name="sensor_teal">
+        <color rgba="0.08 0.55 0.62 1.0"/>
+    </material>
+
+    <!-- Root reference frame located at the center of the differential drive axle -->
+    <link name="base_link"/>
+
+    <!-- Main robot body -->
+    <joint name="chassis_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="chassis"/>
+        <origin xyz="${chassis_x_offset} 0 ${chassis_z_offset}" rpy="0 0 0"/>
+    </joint>
+
+    <link name="chassis">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+            </geometry>
+            <material name="slate_dark"/>
+        </visual>
+        <!-- Front status bumper accent to distinguish heading -->
+        <visual>
+            <origin xyz="${chassis_length / 2.0 - 0.01} 0 0.015" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.025 ${chassis_width * 0.88} 0.02"/>
+            </geometry>
+            <material name="patrol_amber"/>
+        </visual>
+        <!-- Top mounting plate -->
+        <visual>
+            <origin xyz="0 0 ${chassis_height / 2.0 + 0.004}" rpy="0 0 0"/>
+            <geometry>
+                <box size="${chassis_length * 0.85} ${chassis_width * 0.85} 0.008"/>
+            </geometry>
+            <material name="steel_grey"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+            </geometry>
+        </collision>
+        <xacro:inertial_box mass="${chassis_mass}" x="${chassis_length}" y="${chassis_width}" z="${chassis_height}">
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+        </xacro:inertial_box>
+    </link>
+
+    <!-- Parameterized drive wheel macro (reflect: +1 for left, -1 for right) -->
+    <xacro:macro name="drive_wheel" params="prefix reflect">
+        <joint name="${prefix}_wheel_joint" type="continuous">
+            <parent link="base_link"/>
+            <child link="${prefix}_wheel"/>
+            <origin xyz="0 ${reflect * wheel_separation / 2.0} 0" rpy="${-reflect * pi / 2.0} 0 0"/>
+            <axis xyz="0 0 ${reflect}"/>
+            <limit effort="2.0" velocity="12.0"/>
+            <dynamics damping="0.05" friction="0.02"/>
+        </joint>
+
+        <link name="${prefix}_wheel">
+            <visual>
+                <geometry>
+                    <cylinder length="${wheel_width}" radius="${wheel_radius}"/>
+                </geometry>
+                <material name="rubber_black"/>
+            </visual>
+            <visual>
+                <geometry>
+                    <cylinder length="${wheel_width + 0.004}" radius="${wheel_radius * 0.55}"/>
+                </geometry>
+                <material name="steel_grey"/>
+            </visual>
+            <!-- Spherical collision ensures smooth single-point ground contact in Gazebo -->
+            <collision>
+                <geometry>
+                    <sphere radius="${wheel_radius}"/>
+                </geometry>
+            </collision>
+            <xacro:inertial_cylinder mass="${wheel_mass}" length="${wheel_width}" radius="${wheel_radius}">
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+            </xacro:inertial_cylinder>
+        </link>
+
+        <gazebo reference="${prefix}_wheel">
+            <mu1>1.0</mu1>
+            <mu2>1.0</mu2>
+        </gazebo>
+    </xacro:macro>
+
+    <xacro:drive_wheel prefix="left" reflect="1"/>
+    <xacro:drive_wheel prefix="right" reflect="-1"/>
+
+    <!-- Passive front support caster aligned with ground plane -->
+    <joint name="caster_wheel_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="caster_wheel"/>
+        <origin xyz="${caster_x_offset} 0 ${caster_z_offset}" rpy="0 0 0"/>
+    </joint>
+
+    <link name="caster_wheel">
+        <visual>
+            <geometry>
+                <sphere radius="${caster_radius}"/>
+            </geometry>
+            <material name="steel_grey"/>
+        </visual>
+        <collision>
+            <geometry>
+                <sphere radius="${caster_radius}"/>
+            </geometry>
+        </collision>
+        <xacro:inertial_sphere mass="${caster_mass}" radius="${caster_radius}">
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+        </xacro:inertial_sphere>
+    </link>
+
+    <gazebo reference="caster_wheel">
+        <mu1>0.0</mu1>
+        <mu2>0.0</mu2>
+    </gazebo>
+
+</robot>

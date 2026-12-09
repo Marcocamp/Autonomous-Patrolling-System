@@ -1,0 +1,47 @@
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
+from launch_ros.actions import Node
+from launch_ros.substitutions import FindPackageShare
+
+
+def generate_launch_description():
+    """Launch Gazebo Harmonic simulation together with RViz2."""
+    description_share = FindPackageShare('patrol_robot_description')
+    simulation_share = FindPackageShare('patrol_robot_simulation')
+
+    world = LaunchConfiguration('world')
+    world_arg = DeclareLaunchArgument(
+        'world',
+        default_value=PathJoinSubstitution(
+            [simulation_share, 'worlds', 'my_world.sdf']
+        ),
+        description='Gazebo world file or built-in SDF name to load.',
+    )
+
+    gz_sim = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            PathJoinSubstitution(
+                [simulation_share, 'launch', 'gz_sim.launch.py']
+            )
+        ),
+        launch_arguments={'world': world}.items(),
+    )
+
+    rviz_config = PathJoinSubstitution(
+        [description_share, 'rviz', 'robot.rviz']
+    )
+    rviz = Node(
+        package='rviz2',
+        executable='rviz2',
+        arguments=['-d', rviz_config],
+        parameters=[{'use_sim_time': True}],
+        output='screen',
+    )
+
+    return LaunchDescription([
+        world_arg,
+        gz_sim,
+        rviz,
+    ])
