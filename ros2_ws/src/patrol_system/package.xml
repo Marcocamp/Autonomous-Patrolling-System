@@ -3,13 +3,13 @@
 <package format="3">
   <name>patrol_system</name>
   <version>0.0.0</version>
-  <description>Sistema di pattugliamento autonomo con Nav2 e TurtleBot3</description>
+  <description>Sistema di pattugliamento autonomo con Nav2 e patrol_robot</description>
   <maintainer email="rosuser@todo.todo">rosuser</maintainer>
   <license>TODO: License declaration</license>
 
   <depend>rclpy</depend>
   <exec_depend>nav2_bringup</exec_depend>
-  <exec_depend>turtlebot3_gazebo</exec_depend>
+  <exec_depend>patrol_robot_simulation</exec_depend>
   <exec_depend>ros_gz_sim</exec_depend>
 
   <test_depend>ament_copyright</test_depend>

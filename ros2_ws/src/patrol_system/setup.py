@@ -30,7 +30,7 @@ setup(
     zip_safe=True,
     maintainer='rosuser',
     maintainer_email='rosuser@todo.todo',
-    description='Sistema di pattugliamento autonomo con Nav2 e TurtleBot3',
+    description='Sistema di pattugliamento autonomo con Nav2 e patrol_robot',
     license='TODO: License declaration',
     extras_require={
         'test': [
