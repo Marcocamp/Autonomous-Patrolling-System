@@ -7,11 +7,10 @@ ROS 2 package for simulating `patrol_robot` in Gazebo Harmonic, including the RO
 - `config/gz_bridge.yaml`: Topic bridge mapping between Gazebo and ROS 2.
 - `launch/gz_sim.launch.py`: Starts Gazebo Harmonic, spawns `patrol_robot`, and runs `ros_gz_bridge`.
 - `launch/simulation.launch.py`: Starts `gz_sim.launch.py` together with `rviz2`.
-- `worlds/my_world.sdf`: Default Gazebo world with physics and sensor system plugins enabled.
 
 ## Launch Files
 
-- `gz_sim.launch.py`: Starts Gazebo Harmonic without RViz. Accepts an optional `world` argument (default: `worlds/my_world.sdf`).
+- `gz_sim.launch.py`: Starts Gazebo Harmonic without RViz. Accepts an optional `world` argument (default: `magazzino.sdf`, installed by the `patrol_system` package) and optional `x`, `y`, `yaw` spawn arguments (default: WP1, `-1.00`, `9.22`, `3.14159`).
 
   ```bash
   ros2 launch patrol_robot_simulation gz_sim.launch.py
