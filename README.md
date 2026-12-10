@@ -28,7 +28,7 @@ La mappa per Nav2/AMCL è `ros2_ws/src/patrol_system/maps/magazzino.yaml` (usata
 
 ### Waypoint
 Frame `world` di Gazebo, metri e radianti. Giro chiuso di circa 48,5 m; WP1 è la nicchia di ricarica.
-Se la mappa SLAM parte dal robot in WP1: coordinate `map` = coordinate `world` - (-1.00, 9.22).
+Nella mappa salvata: coordinate `map` = coordinate `world` - (-1.00, 9.22).
 
 | Nome | x | y | yaw | Posizione |
 |---|---|---|---|---|
@@ -41,3 +41,12 @@ Se la mappa SLAM parte dal robot in WP1: coordinate `map` = coordinate `world` -
 | WP7 | 1.78 | -4.16 | 1.5708 | lato destro |
 | WP8 | 1.78 | 3.92 | 1.5708 | lato destro |
 | WP9 | 1.78 | 9.22 | 3.1416 | angolo alto destra |
+
+## Mappa del magazzino
+File: `ros2_ws/src/patrol_system/maps/magazzino.pgm` e `magazzino.yaml`.
+
+- Creata con `slam_toolbox` e il robot `patrol_robot`, partendo da WP1 (yaw π).
+- Poi ruotata di 180°, così gli assi sono paralleli a quelli di Gazebo.
+- L'origine del frame `map` è WP1: (-1.00, 9.22) nel frame `world`.
+- Regola di conversione: `map` = `world` − (−1.00, 9.22).
+- Posa iniziale di AMCL (robot in WP1): `x = 0`, `y = 0`, `yaw = 3.14159`.
