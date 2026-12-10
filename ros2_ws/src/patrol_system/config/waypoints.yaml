@@ -1,5 +1,6 @@
 # Waypoint di pattugliamento - mondo magazzino
-# Coordinate nel frame "world" di Gazebo, in metri. yaw in radianti (direzione verso il waypoint successivo).
+# Coordinate nel frame "world" di Gazebo, in metri. yaw in radianti (direzione verso il waypoint successivo;
+# fa eccezione WP1, dove 0.0 è la posa di partenza del robot nella nicchia).
 # Se la mappa SLAM parte dal robot in WP1, il frame "map" ha l'origine in WP1: sottrai map_offset alle coordinate.
 frame_id: world
 map_offset:
@@ -8,7 +9,7 @@ map_offset:
 loop: true
 charging_waypoint: WP1
 waypoints:
-  - {name: WP1, x: -1.00, y:  9.22, yaw:  3.1416, note: "nicchia di ricarica, alto centro"}
+  - {name: WP1, x: -1.00, y:  9.22, yaw:  0.0,    note: "nicchia di ricarica, alto centro"}
   - {name: WP2, x: -3.77, y:  9.22, yaw: -1.5708, note: "angolo alto sinistra"}
   - {name: WP3, x: -3.77, y:  3.92, yaw: -1.5708, note: "lato sinistro"}
   - {name: WP4, x: -3.77, y: -4.16, yaw: -1.5708, note: "lato sinistro"}
