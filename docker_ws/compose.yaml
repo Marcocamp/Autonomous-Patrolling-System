@@ -8,6 +8,7 @@ services:
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
       - ../ros2_ws:/home/rosuser/Desktop/ros2_ws
+      - /dev:/dev      # rende visibile i dispositivi
     working_dir: /home/rosuser/Desktop/ros2_ws
     environment:
       - DISPLAY
@@ -15,6 +16,8 @@ services:
       - NVIDIA_VISIBLE_DEVICES=all
       - NVIDIA_DRIVER_CAPABILITIES=all
       - EGL_LOG_LEVEL=fatal
+    device_cgroup_rules:
+      - 'c *:* rmw'
     deploy:
       resources:
         reservations:
