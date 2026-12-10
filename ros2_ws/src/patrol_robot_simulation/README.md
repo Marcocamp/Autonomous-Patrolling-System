@@ -10,7 +10,7 @@ ROS 2 package for simulating `patrol_robot` in Gazebo Harmonic, including the RO
 
 ## Launch Files
 
-- `gz_sim.launch.py`: Starts Gazebo Harmonic without RViz. Accepts an optional `world` argument (default: `magazzino.sdf`, installed by the `patrol_system` package) and optional `x`, `y`, `yaw` spawn arguments (default: WP1, `-1.00`, `9.22`, `0.0`).
+- `gz_sim.launch.py`: Starts Gazebo Harmonic without RViz. Accepts an optional `world` argument (default: `magazzino.sdf`, installed by the `patrol_system` package) and optional `x`, `y`, `yaw` spawn arguments (default: WP1, `-1.00`, `9.22`, `-1.5708`).
 
   ```bash
   ros2 launch patrol_robot_simulation gz_sim.launch.py

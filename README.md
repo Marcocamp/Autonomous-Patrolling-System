@@ -32,7 +32,7 @@ Nella mappa salvata: coordinate `map` = coordinate `world` - (-1.00, 9.22).
 
 | Nome | x | y | yaw | Posizione |
 |---|---|---|---|---|
-| WP1 | -1.00 | 9.22 | 0.0 | nicchia di ricarica, alto centro |
+| WP1 | -1.00 | 9.22 | -1.5708 | nicchia di ricarica, alto centro |
 | WP2 | -3.77 | 9.22 | -1.5708 | angolo alto sinistra |
 | WP3 | -3.77 | 3.92 | -1.5708 | lato sinistro |
 | WP4 | -3.77 | -4.16 | -1.5708 | lato sinistro |
@@ -49,4 +49,4 @@ File: `ros2_ws/src/patrol_system/maps/magazzino.pgm` e `magazzino.yaml`.
 - Poi ruotata di 180°, così gli assi sono paralleli a quelli di Gazebo.
 - L'origine del frame `map` è WP1: (-1.00, 9.22) nel frame `world`.
 - Regola di conversione: `map` = `world` − (−1.00, 9.22).
-- Posa iniziale di AMCL (robot in WP1): `x = 0`, `y = 0`, `yaw = 0.0`.
+- Posa iniziale di AMCL (robot in WP1): `x = 0`, `y = 0`, `yaw = -1.5708` (spalle al muro nord, sguardo verso -y).

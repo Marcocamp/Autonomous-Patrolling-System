@@ -33,7 +33,7 @@ def generate_launch_description():
     y_arg = DeclareLaunchArgument(
         'y', default_value='9.22', description='Robot spawn y [m].')
     yaw_arg = DeclareLaunchArgument(
-        'yaw', default_value='0.0', description='Robot spawn yaw [rad].')
+        'yaw', default_value='-1.5708', description='Robot spawn yaw [rad].')
 
     models_path = AppendEnvironmentVariable(
         'GZ_SIM_RESOURCE_PATH',
