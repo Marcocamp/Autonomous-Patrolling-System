@@ -40,8 +40,22 @@ def generate_launch_description():
         output='screen',
     )
 
+    twist_mux_config = PathJoinSubstitution(
+        [simulation_share, 'config', 'twist_mux.yaml']
+    )
+
+    twist_mux = Node(
+        package='twist_mux',
+        executable='twist_mux',
+        output='screen',
+        remappings={('/cmd_vel_out', '/cmd_vel')},
+        parameters=[
+            {'use_sim_time': True},
+            twist_mux_config])
+
     return LaunchDescription([
         world_arg,
         gz_sim,
         rviz,
+        twist_mux,
     ])

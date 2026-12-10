@@ -1,5 +1,5 @@
 # ROS 2 Workspace
-
+<img align="right" src="../assets/robot_preview.png" alt="Simulazione del robot in Gazebo" width="200">
 This directory contains the ROS 2 Jazzy workspace for the Autonomous Patrolling System project.
 
 ## Build and Setup
@@ -19,8 +19,11 @@ echo "source /home/rosuser/Desktop/ros2_ws/install/setup.bash" >> ~/.bashrc
 
 ## Available Packages
 
+
 - `patrol_robot_description` ([src/patrol_robot_description/README.md](src/patrol_robot_description/README.md)): URDF/Xacro model of the differential-drive patrolling robot and standalone RViz visualization.
 - `patrol_robot_simulation` ([src/patrol_robot_simulation/README.md](src/patrol_robot_simulation/README.md)): Gazebo Harmonic simulation, ROS-Gazebo bridge configuration, and full simulation launch files.
+
+<br clear="right"/>
 
 ## Quick Launch
 

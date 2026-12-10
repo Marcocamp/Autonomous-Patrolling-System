@@ -33,6 +33,10 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y \
     ros-jazzy-turtlebot3 \
     ros-jazzy-turtlebot3-msgs \
     ros-jazzy-turtlebot3-bringup \
+    ros-jazzy-twist-mux \ 
+    ros-jazzy-joy \
+    ros-jazzy-teleop-twist-joy \
+    jstest-gtk \
     && rm -rf /var/lib/apt/lists/*
 
 # Elimina l'utente con lo stesso UID se esiste 

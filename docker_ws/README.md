@@ -10,12 +10,15 @@ From the project root directory, run:
 
 ```bash
 cd docker_ws/
-. terminal.sh
+./terminal.sh
 ```
 
 The script will build the Docker image, start the container in the background, and automatically open a shell inside the container.
 
 The first run may take a few minutes to build the image and compile the ROS 2 workspace.
+
+> **Fixed Issue**:
+> Run the script using `./terminal.sh` instead of `. terminal.sh`. Using `source` leaves `set -e` enabled in the current shell, which may cause the terminal to close when pressing Tab.
 
 ## Available Scripts
 
