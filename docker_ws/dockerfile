@@ -43,6 +43,12 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y \
     ros-jazzy-turtlebot3-bringup \
     && rm -rf /var/lib/apt/lists/*
 
+# Joystick (DualShock 4): layer separato per non ricostruire quello sopra
+RUN apt-get update && apt-get install -y \
+    ros-${ROS_DISTRO}-joy \
+    ros-${ROS_DISTRO}-teleop-twist-joy \
+    && rm -rf /var/lib/apt/lists/*
+
 # Elimina l'utente con lo stesso UID se esiste 
 RUN if id -u $USER_UID >/dev/null 2>&1; then userdel "$(id -un $USER_UID)"; fi
 
