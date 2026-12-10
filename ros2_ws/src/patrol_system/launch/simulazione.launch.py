@@ -1,10 +1,10 @@
 import os
 
-import yaml
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import IncludeLaunchDescription, SetEnvironmentVariable
 from launch.launch_description_sources import PythonLaunchDescriptionSource
+import yaml
 
 
 def generate_launch_description():
@@ -23,7 +23,7 @@ def generate_launch_description():
                 os.path.join(sim_dir, 'launch', 'gz_sim.launch.py')),
             launch_arguments={
                 'world': os.path.join(BASE, 'worlds', 'magazzino.sdf'),
-                # Ignorati finche' gz_sim.launch.py non dichiara x, y, yaw.
+                # Posa di spawn passata a gz_sim.launch.py (argomenti x, y, yaw).
                 'x': str(start['x']),
                 'y': str(start['y']),
                 'yaw': str(start['yaw']),

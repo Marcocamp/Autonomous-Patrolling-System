@@ -1,5 +1,9 @@
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.actions import (
+    AppendEnvironmentVariable,
+    DeclareLaunchArgument,
+    IncludeLaunchDescription,
+)
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
@@ -10,14 +14,30 @@ def generate_launch_description():
     """Start Gazebo Harmonic, spawn patrol_robot, and run ros_gz_bridge."""
     description_share = FindPackageShare('patrol_robot_description')
     simulation_share = FindPackageShare('patrol_robot_simulation')
+    # Runtime lookup only: declaring patrol_system in package.xml would create
+    # a dependency cycle (patrol_system already depends on this package).
+    patrol_share = FindPackageShare('patrol_system')
 
     world = LaunchConfiguration('world')
     world_arg = DeclareLaunchArgument(
         'world',
         default_value=PathJoinSubstitution(
-            [simulation_share, 'worlds', 'my_world.sdf']
+            [patrol_share, 'worlds', 'magazzino.sdf']
         ),
         description='Gazebo world file or built-in SDF name to load.',
+    )
+
+    # Default spawn pose: WP1 (charging niche) of the warehouse world.
+    x_arg = DeclareLaunchArgument(
+        'x', default_value='-1.00', description='Robot spawn x [m].')
+    y_arg = DeclareLaunchArgument(
+        'y', default_value='9.22', description='Robot spawn y [m].')
+    yaw_arg = DeclareLaunchArgument(
+        'yaw', default_value='3.14159', description='Robot spawn yaw [rad].')
+
+    models_path = AppendEnvironmentVariable(
+        'GZ_SIM_RESOURCE_PATH',
+        PathJoinSubstitution([patrol_share, 'models']),
     )
 
     robot_description = IncludeLaunchDescription(
@@ -47,7 +67,10 @@ def generate_launch_description():
         arguments=[
             '-topic', 'robot_description',
             '-name', 'patrol_robot',
+            '-x', LaunchConfiguration('x'),
+            '-y', LaunchConfiguration('y'),
             '-z', '0.1',
+            '-Y', LaunchConfiguration('yaw'),
         ],
         output='screen',
     )
@@ -68,6 +91,10 @@ def generate_launch_description():
 
     return LaunchDescription([
         world_arg,
+        x_arg,
+        y_arg,
+        yaw_arg,
+        models_path,
         robot_description,
         gazebo,
         spawn_entity,

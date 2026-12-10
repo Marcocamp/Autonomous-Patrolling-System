@@ -10,12 +10,13 @@ def generate_launch_description():
     """Launch Gazebo Harmonic simulation together with RViz2."""
     description_share = FindPackageShare('patrol_robot_description')
     simulation_share = FindPackageShare('patrol_robot_simulation')
+    patrol_share = FindPackageShare('patrol_system')
 
     world = LaunchConfiguration('world')
     world_arg = DeclareLaunchArgument(
         'world',
         default_value=PathJoinSubstitution(
-            [simulation_share, 'worlds', 'my_world.sdf']
+            [patrol_share, 'worlds', 'magazzino.sdf']
         ),
         description='Gazebo world file or built-in SDF name to load.',
     )
