@@ -39,6 +39,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'test_waypoints = patrol_system.test_waypoints:main',
         ],
     },
 )
