@@ -9,3 +9,7 @@ ros2_ws/log
 
 # Private
 roadmap/
+
+__pycache__/
+*.pyc
+docker_ws/compose.override.yaml*

@@ -10,6 +10,9 @@
   <depend>rclpy</depend>
   <exec_depend>nav2_bringup</exec_depend>
   <exec_depend>nav2_simple_commander</exec_depend>
+  <exec_depend>nav2_msgs</exec_depend>
+  <exec_depend>py_trees</exec_depend>
+  <exec_depend>py_trees_ros</exec_depend>
   <exec_depend>patrol_robot_simulation</exec_depend>
   <exec_depend>ros_gz_sim</exec_depend>
   <exec_depend>joy</exec_depend>

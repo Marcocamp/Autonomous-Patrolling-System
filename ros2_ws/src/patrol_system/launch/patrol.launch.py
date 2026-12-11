@@ -20,6 +20,8 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument(
             'rviz', default_value='true', description='Apre RViz con la vista Nav2.'),
+        DeclareLaunchArgument(
+            'bt', default_value='false', description='Avvia il behavior tree di pattuglia.'),
         include('simulazione.launch.py'),
         # Ritardi per dare tempo a Gazebo e al bridge di pubblicare clock, TF e scan.
         TimerAction(period=5.0, actions=[include('localizzazione.launch.py')]),
@@ -31,5 +33,14 @@ def generate_launch_description():
             parameters=[{'use_sim_time': True}],
             condition=IfCondition(LaunchConfiguration('rviz')),
             output='screen',
+        ),
+        # Il nodo attende da sé che Nav2 sia attivo: non serve un TimerAction.
+        Node(
+            package='patrol_system',
+            executable='patrol_bt',
+            parameters=[{'use_sim_time': True}],
+            condition=IfCondition(LaunchConfiguration('bt')),
+            output='screen',
+            emulate_tty=True,
         ),
     ])
