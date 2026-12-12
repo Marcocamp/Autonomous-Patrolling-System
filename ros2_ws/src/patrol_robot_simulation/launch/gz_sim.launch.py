@@ -3,6 +3,7 @@ from launch.actions import (
     AppendEnvironmentVariable,
     DeclareLaunchArgument,
     IncludeLaunchDescription,
+    TimerAction,
 )
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
@@ -34,6 +35,12 @@ def generate_launch_description():
         'y', default_value='9.22', description='Robot spawn y [m].')
     yaw_arg = DeclareLaunchArgument(
         'yaw', default_value='-1.5708', description='Robot spawn yaw [rad].')
+
+    # La GUI di Gazebo perde dati del robot se lo spawn avviene mentre sta ancora
+    # caricando il mondo (es. Visualize Lidar disegna i raggi in (0,0)).
+    spawn_delay_arg = DeclareLaunchArgument(
+        'spawn_delay', default_value='10.0',
+        description='Attesa [s] prima dello spawn, per dare tempo alla GUI.')
 
     models_path = AppendEnvironmentVariable(
         'GZ_SIM_RESOURCE_PATH',
@@ -94,9 +101,11 @@ def generate_launch_description():
         x_arg,
         y_arg,
         yaw_arg,
+        spawn_delay_arg,
         models_path,
         robot_description,
         gazebo,
-        spawn_entity,
+        TimerAction(
+            period=LaunchConfiguration('spawn_delay'), actions=[spawn_entity]),
         ros_gz_bridge,
     ])

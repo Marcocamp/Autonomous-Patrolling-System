@@ -1,0 +1,20 @@
+twist_mux:
+  ros__parameters:
+
+    # Il /cmd_vel finale (cmd_vel_out) resta TwistStamped, come richiede il bridge Gazebo.
+    use_stamped: true
+
+    # Priorita' piu' alta = vince. Joystick > tastiera > Nav2.
+    topics:
+      navigation:
+        topic   : cmd_vel_nav_safe   # uscita del collision_monitor di Nav2
+        timeout : 0.5
+        priority: 10
+      keyboard:
+        topic   : cmd_vel_keyboard
+        timeout : 0.5
+        priority: 90
+      joystick:
+        topic   : cmd_vel_joy        # joy di Marco e teleop_ps4 usano lo stesso ingresso
+        timeout : 0.5
+        priority: 100

@@ -10,12 +10,18 @@ From the project root directory, run:
 
 ```bash
 cd docker_ws/
-. terminal.sh
+./terminal.sh
 ```
 
 The script will build the Docker image, start the container in the background, and automatically open a shell inside the container.
 
 The first run may take a few minutes to build the image and compile the ROS 2 workspace.
+
+> **Fixed Issue**:
+> Run the script using `./terminal.sh` instead of `. terminal.sh`. Using `source` leaves `set -e` enabled in the current shell, which may cause the terminal to close when pressing Tab.
+
+> **Fixed Issue**:
+> Gazebo's `Visualize Lidar` drew the rays at (0,0) because the robot was spawned while the GUI was still loading the world. Fixed with a spawn delay (`spawn_delay`, default 10 s, in `gz_sim.launch.py`) and longer timers in `patrol.launch.py`.
 
 ## Available Scripts
 
@@ -34,79 +40,128 @@ Make sure the following are installed and properly configured on the host system
 
 If you are not using an NVIDIA GPU, you can disable GPU support by modifying `compose.yaml`.
 
-## Prima di avviare
+## Before You Start
 
-### 1. Avviso iniziale
+### 1. Startup Troubleshooting
 
-Se il container non parte o il terminale si chiude, esegui da PowerShell:
+If the container does not start or the terminal closes, run from PowerShell:
+
+```powershell
 wsl --shutdown
+```
 
-Poi riavvia Docker Desktop e, se serve, nella bash di WSL (da `docker_ws`):
+Then restart Docker Desktop and, if needed, run from the WSL bash (in `docker_ws`):
+
+```bash
 docker compose down
+```
 
-### 2. Guidare il robot con il joystick PS4
+### 2. Driving the Robot with a PS4 Controller
 
-Da PowerShell come amministratore, leggi l'`<id>` del joystick:
+From PowerShell as administrator, find the controller's `<id>`:
+
+```powershell
 usbipd list
-Solo la prima volta:
+```
+
+The first time only:
+
+```powershell
 usbipd bind --busid <id>
-Poi collegalo a WSL:
+```
+
+Then attach it to WSL:
+
+```powershell
 usbipd attach --wsl --busid <id>
+```
 
+In WSL, check that the device is there:
 
-In WSL, controlla che ci sia:
+```bash
 ls /dev/input/js0
+```
 
-Se avevi disattivato `compose.override.yaml`, riattivalo da `docker_ws`,altrimenti il joystick non arriva al container:
+If you had disabled `compose.override.yaml`, re-enable it from `docker_ws`; otherwise the controller will not reach the container:
+
+```bash
 mv compose.override.yaml.off compose.override.yaml
+```
 
-Se il container era già acceso senza joystick, spegnilo prima, sempre da `docker_ws`:
+If the container was already running without the controller, stop it first, again from `docker_ws`:
+
+```bash
 docker compose down
+```
 
-Terminale 1:
+Terminal 1:
+
+```bash
 cd docker_ws
-. terminal.sh
+./terminal.sh
 colcon build --symlink-install
 source install/setup.bash
 ros2 launch patrol_system simulazione.launch.py
+```
 
-Terminale 2 (nuovo terminale, stesso container). Dalla radice del repository:
+Terminal 2 (new terminal, same container). From the repository root:
+
+```bash
 cd docker_ws
-. terminal.sh
+./terminal.sh
 source install/setup.bash
 ros2 launch patrol_system teleop_ps4.launch.py
+```
 
-Per muovere il robot tieni premuto L1.
+Hold L1 to move the robot.
 
-### 3. Guidare il robot con la tastiera (senza joystick)
+### 3. Driving the Robot with the Keyboard (No Controller)
 
-Senza joystick il container probabilmente non parte. Se esiste `compose.override.yaml`, disattivalo con questo comando in WSL, da `docker_ws`:
+Without a controller, the container will probably not start. If `compose.override.yaml` exists, disable it with this command in WSL, from `docker_ws`:
+
+```bash
 mv compose.override.yaml compose.override.yaml.off
+```
 
-Terminale 1 (container):
+Terminal 1 (container):
+
+```bash
 cd docker_ws
-. terminal.sh
+./terminal.sh
 source install/setup.bash
 ros2 launch patrol_system simulazione.launch.py
+```
 
-Terminale 2 (nuovo terminale, con il container già in esecuzione).
+Terminal 2 (new terminal, with the container already running):
+
+```bash
 cd docker_ws
-. terminal.sh
+./terminal.sh
 source install/setup.bash
-ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -p stamped:=true
+ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -p stamped:=true -r cmd_vel:=cmd_vel_keyboard
+```
 
-### 4. Navigazione dei 9 waypoint
+### 4. Navigating the 9 Waypoints
 
-Non servono né teleop né joystick. Il launch avvia già la simulazione aprendo Gazebo e RViz. Se è ancora aperta la simulazione del punto 2 o 3, chiudila prima con Ctrl+C.
+Neither teleop nor a controller is needed. The launch file also starts the simulation, opening Gazebo and RViz. If the simulation from section 2 or 3 is still running, close it first with Ctrl+C.
 
-Terminale 1 (container):
+Terminal 1 (container):
+
+```bash
 source install/setup.bash
 ros2 launch patrol_system patrol.launch.py bt:=true
+```
 
-Terminale 2 (nuovo terminale). Dalla radice del repository:
+Terminal 2 (new terminal). From the repository root:
+
+```bash
 cd docker_ws
-. terminal.sh
+./terminal.sh
 source install/setup.bash
+```
 
-Quando il robot ha iniziato a muoversi, stampa il waypoint a cui sta andando:
+Once the robot has started moving, print the waypoint it is heading to:
+
+```bash
 ros2 topic echo /patrol/current_waypoint
+```

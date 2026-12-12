@@ -13,19 +13,25 @@ def generate_launch_description():
     BASE = get_package_share_directory('patrol_system')
     nav2_dir = get_package_share_directory('nav2_bringup')
 
-    def include(name):
+    def include(name, **args):
         return IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(os.path.join(BASE, 'launch', name)))
+            PythonLaunchDescriptionSource(os.path.join(BASE, 'launch', name)),
+            launch_arguments=args.items())
+
+    use_mux = LaunchConfiguration('use_twist_mux')
 
     return LaunchDescription([
         DeclareLaunchArgument(
             'rviz', default_value='true', description='Apre RViz con la vista Nav2.'),
         DeclareLaunchArgument(
             'bt', default_value='false', description='Avvia il behavior tree di pattuglia.'),
-        include('simulazione.launch.py'),
+        DeclareLaunchArgument(
+            'use_twist_mux', default_value='true',
+            description='Usa twist_mux: Nav2 a priorita bassa, joystick/tastiera piu alti.'),
+        include('simulazione.launch.py', use_twist_mux=use_mux),
         # Ritardi per dare tempo a Gazebo e al bridge di pubblicare clock, TF e scan.
-        TimerAction(period=5.0, actions=[include('localizzazione.launch.py')]),
-        TimerAction(period=10.0, actions=[include('navigazione.launch.py')]),
+        TimerAction(period=15.0, actions=[include('localizzazione.launch.py')]),
+        TimerAction(period=20.0, actions=[include('navigazione.launch.py', use_twist_mux=use_mux)]),
         Node(
             package='rviz2',
             executable='rviz2',

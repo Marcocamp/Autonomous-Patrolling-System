@@ -2,7 +2,9 @@ import os
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import IncludeLaunchDescription, SetEnvironmentVariable
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, SetEnvironmentVariable
+from launch.conditions import IfCondition
+from launch.substitutions import LaunchConfiguration
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 import yaml
 
@@ -17,6 +19,14 @@ def generate_launch_description():
     start = next(w for w in cfg['waypoints'] if w['name'] == cfg['charging_waypoint'])
 
     return LaunchDescription([
+        DeclareLaunchArgument(
+            'use_twist_mux', default_value='true',
+            description='Avvia twist_mux (uscita /cmd_vel).'),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(
+                os.path.join(sim_dir, 'launch', 'twist_mux.launch.py')),
+            condition=IfCondition(LaunchConfiguration('use_twist_mux')),
+        ),
         SetEnvironmentVariable('GZ_SIM_RESOURCE_PATH', os.path.join(BASE, 'models')),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(

@@ -15,6 +15,9 @@ def generate_launch_description():
 
     return LaunchDescription([
         DeclareLaunchArgument('use_sim_time', default_value='true'),
+        # Stesso ingresso del twist_mux del joystick di Marco (cmd_vel_joy).
+        # Con use_twist_mux:=false lanciare con cmd_vel_topic:=cmd_vel.
+        DeclareLaunchArgument('cmd_vel_topic', default_value='cmd_vel_joy'),
         Node(
             package='joy',
             executable='joy_node',
@@ -26,5 +29,6 @@ def generate_launch_description():
             executable='teleop_node',
             name='teleop_twist_joy_node',
             parameters=[config, {'use_sim_time': use_sim_time}],
+            remappings=[('cmd_vel', LaunchConfiguration('cmd_vel_topic'))],
         ),
     ])

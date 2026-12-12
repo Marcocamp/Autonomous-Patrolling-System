@@ -1,5 +1,6 @@
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
@@ -19,6 +20,12 @@ def generate_launch_description():
             [patrol_share, 'worlds', 'magazzino.sdf']
         ),
         description='Gazebo world file or built-in SDF name to load.',
+    )
+
+    use_twist_mux_arg = DeclareLaunchArgument(
+        'use_twist_mux',
+        default_value='true',
+        description='Avvia twist_mux (uscita /cmd_vel). Se false nessuno pubblica su /cmd_vel.',
     )
 
     gz_sim = IncludeLaunchDescription(
@@ -41,8 +48,19 @@ def generate_launch_description():
         output='screen',
     )
 
+    twist_mux = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            PathJoinSubstitution(
+                [simulation_share, 'launch', 'twist_mux.launch.py']
+            )
+        ),
+        condition=IfCondition(LaunchConfiguration('use_twist_mux')),
+    )
+
     return LaunchDescription([
         world_arg,
+        use_twist_mux_arg,
         gz_sim,
         rviz,
+        twist_mux,
     ])

@@ -41,15 +41,13 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y \
     ros-jazzy-turtlebot3 \
     ros-jazzy-turtlebot3-msgs \
     ros-jazzy-turtlebot3-bringup \
+    ros-jazzy-twist-mux \
+    ros-jazzy-joy \
+    ros-jazzy-teleop-twist-joy \
+    jstest-gtk \
     && rm -rf /var/lib/apt/lists/*
 
-# Joystick (DualShock 4): layer separato per non ricostruire quello sopra
-RUN apt-get update && apt-get install -y \
-    ros-${ROS_DISTRO}-joy \
-    ros-${ROS_DISTRO}-teleop-twist-joy \
-    && rm -rf /var/lib/apt/lists/*
-
-# Elimina l'utente con lo stesso UID se esiste 
+# Elimina l'utente con lo stesso UID se esiste
 RUN if id -u $USER_UID >/dev/null 2>&1; then userdel "$(id -un $USER_UID)"; fi
 
 # Crea l'utente con bash, sudo senza password e la cartella runtime per Qt/Gazebo
