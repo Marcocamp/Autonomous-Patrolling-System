@@ -15,15 +15,13 @@ def generate_launch_description():
     """Start Gazebo Harmonic, spawn patrol_robot, and run ros_gz_bridge."""
     description_share = FindPackageShare('patrol_robot_description')
     simulation_share = FindPackageShare('patrol_robot_simulation')
-    # Runtime lookup only: declaring patrol_system in package.xml would create
-    # a dependency cycle (patrol_system already depends on this package).
-    patrol_share = FindPackageShare('patrol_system')
+    world_share = FindPackageShare('patrol_robot_world')
 
     world = LaunchConfiguration('world')
     world_arg = DeclareLaunchArgument(
         'world',
         default_value=PathJoinSubstitution(
-            [patrol_share, 'worlds', 'magazzino.sdf']
+            [world_share, 'worlds', 'magazzino.sdf']
         ),
         description='Gazebo world file or built-in SDF name to load.',
     )
@@ -44,7 +42,7 @@ def generate_launch_description():
 
     models_path = AppendEnvironmentVariable(
         'GZ_SIM_RESOURCE_PATH',
-        PathJoinSubstitution([patrol_share, 'models']),
+        PathJoinSubstitution([world_share, 'models']),
     )
 
     robot_description = IncludeLaunchDescription(

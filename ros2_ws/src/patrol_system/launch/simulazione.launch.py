@@ -12,6 +12,7 @@ import yaml
 def generate_launch_description():
     BASE = get_package_share_directory('patrol_system')
     sim_dir = get_package_share_directory('patrol_robot_simulation')
+    world_dir = get_package_share_directory('patrol_robot_world')
 
     # Posa di spawn = waypoint di ricarica (WP1) da config/waypoints.yaml
     with open(os.path.join(BASE, 'config', 'waypoints.yaml')) as f:
@@ -27,12 +28,12 @@ def generate_launch_description():
                 os.path.join(sim_dir, 'launch', 'twist_mux.launch.py')),
             condition=IfCondition(LaunchConfiguration('use_twist_mux')),
         ),
-        SetEnvironmentVariable('GZ_SIM_RESOURCE_PATH', os.path.join(BASE, 'models')),
+        SetEnvironmentVariable('GZ_SIM_RESOURCE_PATH', os.path.join(world_dir, 'models')),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
                 os.path.join(sim_dir, 'launch', 'gz_sim.launch.py')),
             launch_arguments={
-                'world': os.path.join(BASE, 'worlds', 'magazzino.sdf'),
+                'world': os.path.join(world_dir, 'worlds', 'magazzino.sdf'),
                 # Posa di spawn passata a gz_sim.launch.py (argomenti x, y, yaw).
                 'x': str(start['x']),
                 'y': str(start['y']),

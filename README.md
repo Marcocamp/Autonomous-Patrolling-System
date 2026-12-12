@@ -13,9 +13,9 @@ Development of a mobile robot capable of patrolling an environment in complete a
 - `ros2_ws/`: ROS 2 workspace containing the robot packages (see [ros2_ws/README.md](ros2_ws/README.md)).
 
 ## Warehouse World (Current)
-AWS Small Warehouse (MIT-0 license, see `ros2_ws/src/patrol_system/models/LICENSE`) adapted to Gazebo Harmonic, with a green lane for patrolling.
-- World: `ros2_ws/src/patrol_system/worlds/magazzino.sdf`
-- Models: `ros2_ws/src/patrol_system/models/`
+AWS Small Warehouse (MIT-0 license, see `ros2_ws/src/patrol_robot_world/models/LICENSE`) adapted to Gazebo Harmonic, with a green lane for patrolling.
+- World: `ros2_ws/src/patrol_robot_world/worlds/magazzino.sdf`
+- Models: `ros2_ws/src/patrol_robot_world/models/`
 - Waypoints: `ros2_ws/src/patrol_system/config/waypoints.yaml`
 
 To launch it from inside the container (Gazebo with `patrol_robot` at WP1):

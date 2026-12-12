@@ -14,6 +14,7 @@
   <exec_depend>py_trees</exec_depend>
   <exec_depend>py_trees_ros</exec_depend>
   <exec_depend>patrol_robot_simulation</exec_depend>
+  <exec_depend>patrol_robot_world</exec_depend>
   <exec_depend>ros_gz_sim</exec_depend>
   <exec_depend>joy</exec_depend>
   <exec_depend>teleop_twist_joy</exec_depend>
