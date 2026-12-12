@@ -42,6 +42,8 @@ Nella mappa salvata: coordinate `map` = coordinate `world` - (-1.00, 9.22).
 | WP8 | 1.78 | 3.92 | 1.5708 | lato destro |
 | WP9 | 1.78 | 9.22 | 3.1416 | angolo alto destra |
 
+![Percorso di pattugliamento e waypoint](docs/percorso_waypoint.png)
+
 ## Mappa del magazzino
 File: `ros2_ws/src/patrol_system/maps/magazzino.pgm` e `magazzino.yaml`.
 
@@ -50,3 +52,4 @@ File: `ros2_ws/src/patrol_system/maps/magazzino.pgm` e `magazzino.yaml`.
 - L'origine del frame `map` è WP1: (-1.00, 9.22) nel frame `world`.
 - Regola di conversione: `map` = `world` − (−1.00, 9.22).
 - Posa iniziale di AMCL (robot in WP1): `x = 0`, `y = 0`, `yaw = -1.5708` (spalle al muro nord, sguardo verso -y).
+
