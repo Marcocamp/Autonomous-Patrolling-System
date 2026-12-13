@@ -23,6 +23,12 @@ The first run may take a few minutes to build the image and compile the ROS 2 wo
 > **Fixed Issue**:
 > Gazebo's `Visualize Lidar` drew the rays at (0,0) because the robot was spawned while the GUI was still loading the world. Fixed with a spawn delay (`spawn_delay`, default 10 s, in `gz_sim.launch.py`) and longer timers in `patrol.launch.py`.
 
+> **Fixed Issue**:
+> At startup the behavior tree could hang forever if the reply from Nav2 (`bt_navigator`) was lost. The request is now repeated every 5 s and, after 120 s, the tree stops with a clear error in the log (`wait_for_bt_navigator` in `patrol_tree.py`). Gazebo, localization and Nav2 are not restarted: press Ctrl+C and launch again if needed.
+
+> **Possible Issue and Fix**:
+> Sometimes the robot stays still at WP1 (Nav2 does not activate or the behavior tree does not start) because of a lost ROS message, possibly due to leftovers of interrupted launches. Press Ctrl+C, run `docker compose restart` and then `./terminal.sh` from `docker_ws`, and launch again.
+
 ## Available Scripts
 
 - `terminal.sh`: builds the image, starts the container, and opens a shell
@@ -82,7 +88,19 @@ In WSL, check that the device is there:
 ls /dev/input/js0
 ```
 
-If you had disabled `compose.override.yaml`, re-enable it from `docker_ws`; otherwise the controller will not reach the container:
+The controller reaches the container through `docker_ws/compose.override.yaml`. This is a local file, **not tracked by Git**, so a fresh clone does not have it (nor `compose.override.yaml.off`). Create it by hand in `docker_ws` with this content:
+
+```yaml
+services:
+  server:
+    devices:
+      - /dev/input/js0:/dev/input/js0
+      - /dev/input/event0:/dev/input/event0
+    group_add:
+      - "995"   # gid of the "input" group on the host: check with `getent group input`
+```
+
+If you already have it and had disabled it by renaming it to `compose.override.yaml.off`, re-enable it instead:
 
 ```bash
 mv compose.override.yaml.off compose.override.yaml
@@ -101,7 +119,7 @@ cd docker_ws
 ./terminal.sh
 colcon build --symlink-install
 source install/setup.bash
-ros2 launch patrol_system simulazione.launch.py
+ros2 launch patrol_robot_navigation simulazione.launch.py
 ```
 
 Terminal 2 (new terminal, same container). From the repository root:
@@ -110,7 +128,7 @@ Terminal 2 (new terminal, same container). From the repository root:
 cd docker_ws
 ./terminal.sh
 source install/setup.bash
-ros2 launch patrol_system teleop_ps4.launch.py
+ros2 launch patrol_robot_navigation teleop_ps4.launch.py
 ```
 
 Hold L1 to move the robot.
@@ -129,7 +147,7 @@ Terminal 1 (container):
 cd docker_ws
 ./terminal.sh
 source install/setup.bash
-ros2 launch patrol_system simulazione.launch.py
+ros2 launch patrol_robot_navigation simulazione.launch.py
 ```
 
 Terminal 2 (new terminal, with the container already running):
@@ -149,7 +167,7 @@ Terminal 1 (container):
 
 ```bash
 source install/setup.bash
-ros2 launch patrol_system patrol.launch.py bt:=true
+ros2 launch patrol_robot_navigation patrol.launch.py bt:=true
 ```
 
 Terminal 2 (new terminal). From the repository root:

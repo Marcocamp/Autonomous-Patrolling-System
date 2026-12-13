@@ -10,7 +10,7 @@ from launch_ros.actions import Node
 
 
 def generate_launch_description():
-    BASE = get_package_share_directory('patrol_system')
+    BASE = get_package_share_directory('patrol_robot_navigation')
     nav2_dir = get_package_share_directory('nav2_bringup')
 
     def include(name, **args):
@@ -31,7 +31,9 @@ def generate_launch_description():
         include('simulazione.launch.py', use_twist_mux=use_mux),
         # Ritardi per dare tempo a Gazebo e al bridge di pubblicare clock, TF e scan.
         TimerAction(period=15.0, actions=[include('localizzazione.launch.py')]),
-        TimerAction(period=20.0, actions=[include('navigazione.launch.py', use_twist_mux=use_mux)]),
+        TimerAction(
+            period=20.0,
+            actions=[include('navigazione.launch.py', use_twist_mux=use_mux)]),
         Node(
             package='rviz2',
             executable='rviz2',
@@ -42,7 +44,7 @@ def generate_launch_description():
         ),
         # Il nodo attende da sé che Nav2 sia attivo: non serve un TimerAction.
         Node(
-            package='patrol_system',
+            package='patrol_robot_navigation',
             executable='patrol_bt',
             parameters=[{'use_sim_time': True}],
             condition=IfCondition(LaunchConfiguration('bt')),

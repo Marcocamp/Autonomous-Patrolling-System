@@ -4,8 +4,8 @@ import threading
 import time
 
 from nav2_msgs.action import NavigateToPose
-from patrol_system import test_waypoints
-from patrol_system.behaviors import patrol_tree
+from patrol_robot_navigation import test_waypoints
+from patrol_robot_navigation.behaviors import patrol_tree
 import py_trees
 import py_trees_ros
 import pytest

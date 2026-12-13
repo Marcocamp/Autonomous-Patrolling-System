@@ -10,7 +10,7 @@ from launch_ros.parameter_descriptions import ParameterValue
 
 def generate_launch_description():
     config = os.path.join(
-        get_package_share_directory('patrol_system'), 'config', 'ps4_teleop.yaml')
+        get_package_share_directory('patrol_robot_navigation'), 'config', 'ps4_teleop.yaml')
     use_sim_time = ParameterValue(LaunchConfiguration('use_sim_time'), value_type=bool)
 
     return LaunchDescription([

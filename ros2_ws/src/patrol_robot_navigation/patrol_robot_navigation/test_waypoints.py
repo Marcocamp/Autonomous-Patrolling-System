@@ -24,7 +24,7 @@ def make_pose(x, y, yaw):
 def load_route():
     """Legge waypoints.yaml e restituisce la posa di partenza e le mete in map."""
     path = os.path.join(
-        get_package_share_directory('patrol_system'), 'config', 'waypoints.yaml')
+        get_package_share_directory('patrol_robot_navigation'), 'config', 'waypoints.yaml')
     with open(path) as f:
         cfg = yaml.safe_load(f)
 
@@ -51,6 +51,10 @@ def load_route():
 
 def main():
     """Esegue un giro completo e stampa l'esito di ogni waypoint."""
+    # Import locale: patrol_tree importa a sua volta load_route da questo modulo.
+    from patrol_robot_navigation.behaviors.patrol_tree import (
+        TIMEOUT_NAV2_S, wait_for_bt_navigator)
+
     # Senza i gestori di rclpy, Ctrl+C lascia il contesto attivo per annullare la meta.
     rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
     navigator = BasicNavigator()
@@ -58,7 +62,11 @@ def main():
         start, goals = load_route()
         # Il robot deve trovarsi in WP1: posizione (0, 0), yaw di WP1.
         navigator.setInitialPose(start)
-        navigator.waitUntilNav2Active()
+        if not wait_for_bt_navigator(navigator):
+            navigator.get_logger().error(
+                f'bt_navigator non attivo dopo {TIMEOUT_NAV2_S:.0f} s: il giro NON parte. '
+                'Controllare il log di Nav2 e rilanciare.')
+            raise SystemExit(1)
 
         for name, pose in goals:
             label = f"WP {name.removeprefix('WP')}"

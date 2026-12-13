@@ -2,7 +2,7 @@ from glob import glob
 
 from setuptools import find_packages, setup
 
-package_name = 'patrol_system'
+package_name = 'patrol_robot_navigation'
 
 setup(
     name=package_name,
@@ -29,8 +29,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'test_waypoints = patrol_system.test_waypoints:main',
-            'patrol_bt = patrol_system.behaviors.patrol_tree:main',
+            'test_waypoints = patrol_robot_navigation.test_waypoints:main',
+            'patrol_bt = patrol_robot_navigation.behaviors.patrol_tree:main',
         ],
     },
 )

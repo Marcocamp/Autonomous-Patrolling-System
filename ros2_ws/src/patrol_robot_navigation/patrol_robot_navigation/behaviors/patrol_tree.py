@@ -1,11 +1,12 @@
 """Behavior tree di pattugliamento: WP2..WP9 e ritorno a WP1, in loop."""
 import operator
+import time
 
-from nav2_simple_commander.robot_navigator import BasicNavigator
-from patrol_system.behaviors.current_waypoint import SetCurrentWaypoint
-from patrol_system.behaviors.go_to_waypoint import GoToWaypoint
-from patrol_system.behaviors.priority import create_priority_branch
-from patrol_system.test_waypoints import load_route
+from lifecycle_msgs.srv import GetState
+from patrol_robot_navigation.behaviors.current_waypoint import SetCurrentWaypoint
+from patrol_robot_navigation.behaviors.go_to_waypoint import GoToWaypoint
+from patrol_robot_navigation.behaviors.priority import create_priority_branch
+from patrol_robot_navigation.test_waypoints import load_route
 import py_trees
 import py_trees_ros
 import rclpy
@@ -14,6 +15,8 @@ from rclpy.signals import SignalHandlerOptions
 TENTATIVI = 2
 PERIODO_TICK_MS = 500
 INDICE = '/patrol/waypoint_index'
+TIMEOUT_NAV2_S = 120.0      # attesa massima totale di bt_navigator
+TIMEOUT_RISPOSTA_S = 5.0    # dopo quanto ripetere una richiesta senza risposta
 
 
 def create_visit(nome, indice):
@@ -52,6 +55,39 @@ def create_tree():
     return root
 
 
+def wait_for_bt_navigator(node):
+    """
+    Attende che bt_navigator sia attivo; False se scade TIMEOUT_NAV2_S.
+
+    All'avvio una risposta di get_state può andare persa (il server segnala
+    "failed to send response"): la richiesta va quindi ripetuta, altrimenti il
+    behavior tree resta in attesa per sempre.
+    """
+    log = node.get_logger()
+    client = node.create_client(GetState, 'bt_navigator/get_state')
+    scadenza = time.monotonic() + TIMEOUT_NAV2_S
+    try:
+        while (resto := scadenza - time.monotonic()) > 0:
+            if not client.wait_for_service(timeout_sec=min(1.0, resto)):
+                log.info('In attesa del servizio bt_navigator/get_state...',
+                         throttle_duration_sec=5.0)
+                continue
+            future = client.call_async(GetState.Request())
+            rclpy.spin_until_future_complete(
+                node, future, timeout_sec=min(TIMEOUT_RISPOSTA_S, resto))
+            if not future.done():
+                client.remove_pending_request(future)
+                log.warning('Nessuna risposta da bt_navigator, ripeto la richiesta')
+            elif future.result().current_state.label == 'active':
+                log.info('Nav2 attivo, avvio il behavior tree')
+                return True
+            else:
+                time.sleep(1.0)
+        return False
+    finally:
+        node.destroy_client(client)
+
+
 def main():
     """Attende Nav2, poi esegue l'albero e ne stampa lo stato quando cambia."""
     # Senza i gestori di rclpy, Ctrl+C lascia il contesto attivo per annullare la meta.
@@ -67,10 +103,16 @@ def main():
 
     try:
         # Attende solo bt_navigator: la posa iniziale la imposta già AMCL da
-        # nav2_params.yaml (il default di waitUntilNav2Active la sovrascriverebbe).
-        navigator = BasicNavigator()
-        navigator.waitUntilNav2Active(localizer='robot_localization')
-        navigator.destroy_node()
+        # nav2_params.yaml.
+        attesa = rclpy.create_node('patrol_bt_attesa')
+        attivo = wait_for_bt_navigator(attesa)
+        if not attivo:
+            attesa.get_logger().error(
+                f'bt_navigator non attivo dopo {TIMEOUT_NAV2_S:.0f} s: il pattugliamento '
+                'NON parte. Controllare il log di Nav2 e rilanciare.')
+        attesa.destroy_node()
+        if not attivo:
+            raise SystemExit(1)
 
         tree = py_trees_ros.trees.BehaviourTree(create_tree())
         tree.setup(node_name='patrol_bt', timeout=30.0)

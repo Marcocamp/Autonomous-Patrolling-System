@@ -22,6 +22,7 @@ echo "source /home/rosuser/Desktop/ros2_ws/install/setup.bash" >> ~/.bashrc
 
 - `patrol_robot_description` ([src/patrol_robot_description/README.md](src/patrol_robot_description/README.md)): URDF/Xacro model of the differential-drive patrolling robot and standalone RViz visualization.
 - `patrol_robot_simulation` ([src/patrol_robot_simulation/README.md](src/patrol_robot_simulation/README.md)): Gazebo Harmonic simulation, ROS-Gazebo bridge configuration, and full simulation launch files.
+- `patrol_robot_navigation`: Nav2 localization and navigation, warehouse map, waypoints and patrol behavior tree.
 - `patrol_robot_world`: Gazebo warehouse world and 3D models (data only, no nodes).
 
 <br clear="right"/>

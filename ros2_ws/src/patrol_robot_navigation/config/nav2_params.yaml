@@ -267,7 +267,7 @@ global_costmap:
 
 map_server:
   ros__parameters:
-    yaml_filename: "/home/rosuser/Desktop/ros2_ws/src/patrol_system/maps/magazzino.yaml"
+    yaml_filename: "/home/rosuser/Desktop/ros2_ws/src/patrol_robot_navigation/maps/magazzino.yaml"
 
 map_saver:
   ros__parameters:

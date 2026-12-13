@@ -4,13 +4,13 @@ from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, SetEnvironmentVariable
 from launch.conditions import IfCondition
-from launch.substitutions import LaunchConfiguration
 from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import LaunchConfiguration
 import yaml
 
 
 def generate_launch_description():
-    BASE = get_package_share_directory('patrol_system')
+    BASE = get_package_share_directory('patrol_robot_navigation')
     sim_dir = get_package_share_directory('patrol_robot_simulation')
     world_dir = get_package_share_directory('patrol_robot_world')
 

@@ -16,15 +16,15 @@ Development of a mobile robot capable of patrolling an environment in complete a
 AWS Small Warehouse (MIT-0 license, see `ros2_ws/src/patrol_robot_world/models/LICENSE`) adapted to Gazebo Harmonic, with a green lane for patrolling.
 - World: `ros2_ws/src/patrol_robot_world/worlds/magazzino.sdf`
 - Models: `ros2_ws/src/patrol_robot_world/models/`
-- Waypoints: `ros2_ws/src/patrol_system/config/waypoints.yaml`
+- Waypoints: `ros2_ws/src/patrol_robot_navigation/config/waypoints.yaml`
 
 To launch it from inside the container (Gazebo with `patrol_robot` at WP1):
 
 ```bash
-ros2 launch /home/rosuser/Desktop/ros2_ws/src/patrol_system/launch/simulazione.launch.py
+ros2 launch /home/rosuser/Desktop/ros2_ws/src/patrol_robot_navigation/launch/simulazione.launch.py
 ```
 
-The map used by Nav2/AMCL is `ros2_ws/src/patrol_system/maps/magazzino.yaml` (loaded by `localizzazione.launch.py`).
+The map used by Nav2/AMCL is `ros2_ws/src/patrol_robot_navigation/maps/magazzino.yaml` (loaded by `localizzazione.launch.py`).
 
 ### Waypoints
 Coordinates are in the Gazebo `world` frame, in meters and radians. The route is a closed loop of about 48.5 m; WP1 is the charging niche.
@@ -45,7 +45,7 @@ In the saved map: `map` coordinates = `world` coordinates - (-1.00, 9.22).
 ![Patrol route and waypoints](assets/percorso_waypoint.png)
 
 ## Warehouse Map
-Files: `ros2_ws/src/patrol_system/maps/magazzino.pgm` and `magazzino.yaml`.
+Files: `ros2_ws/src/patrol_robot_navigation/maps/magazzino.pgm` and `magazzino.yaml`.
 
 - Created with `slam_toolbox` and the `patrol_robot` robot, starting from WP1 (yaw π).
 - Then rotated by 180°, so that its axes are parallel to Gazebo's.

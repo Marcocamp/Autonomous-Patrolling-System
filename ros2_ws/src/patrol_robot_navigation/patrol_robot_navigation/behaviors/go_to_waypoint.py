@@ -1,6 +1,6 @@
 """Foglia GoToWaypoint: raggiunge un waypoint con l'action NavigateToPose di Nav2."""
 from nav2_msgs.action import NavigateToPose
-from patrol_system.test_waypoints import load_route
+from patrol_robot_navigation.test_waypoints import load_route
 import py_trees
 import py_trees_ros
 
