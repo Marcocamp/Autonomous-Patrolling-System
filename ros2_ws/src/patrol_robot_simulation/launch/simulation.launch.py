@@ -57,10 +57,20 @@ def generate_launch_description():
         condition=IfCondition(LaunchConfiguration('use_twist_mux')),
     )
 
+    # SLAM e RViz della mappa: argomenti slam e slam_rviz.
+    mapping = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            PathJoinSubstitution(
+                [simulation_share, 'launch', 'slam.launch.py']
+            )
+        ),
+    )
+
     return LaunchDescription([
         world_arg,
         use_twist_mux_arg,
         gz_sim,
         rviz,
         twist_mux,
+        mapping,
     ])
