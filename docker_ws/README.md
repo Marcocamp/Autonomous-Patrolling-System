@@ -48,7 +48,7 @@ If you are not using an NVIDIA GPU, you can disable GPU support by modifying `co
 
 ## Before You Start
 
-### 1. Startup Troubleshooting
+### Startup Troubleshooting
 
 If the container does not start or the terminal closes, run from PowerShell:
 
@@ -62,64 +62,16 @@ Then restart Docker Desktop and, if needed, run from the WSL bash (in `docker_ws
 docker compose down
 ```
 
-### 2. Driving the Robot with a PS4 Controller
+### 1. Mapping the Warehouse with SLAM (Keyboard Teleoperation)
 
-From PowerShell as administrator, find the controller's `<id>`:
-
-```powershell
-usbipd list
-```
-
-The first time only:
-
-```powershell
-usbipd bind --busid <id>
-```
-
-Then attach it to WSL:
-
-```powershell
-usbipd attach --wsl --busid <id>
-```
-
-In WSL, check that the device is there:
-
-```bash
-ls /dev/input/js0
-```
-
-The controller reaches the container through `docker_ws/compose.override.yaml`. This is a local file, **not tracked by Git**, so a fresh clone does not have it (nor `compose.override.yaml.off`). Create it by hand in `docker_ws` with this content:
-
-```yaml
-services:
-  server:
-    devices:
-      - /dev/input/js0:/dev/input/js0
-      - /dev/input/event0:/dev/input/event0
-    group_add:
-      - "995"   # gid of the "input" group on the host: check with `getent group input`
-```
-
-If you already have it and had disabled it by renaming it to `compose.override.yaml.off`, re-enable it instead:
-
-```bash
-mv compose.override.yaml.off compose.override.yaml
-```
-
-If the container was already running without the controller, stop it first, again from `docker_ws`:
-
-```bash
-docker compose down
-```
-
-Terminal 1:
+Terminal 1. From the repository root:
 
 ```bash
 cd docker_ws
 ./terminal.sh
 colcon build --symlink-install
 source install/setup.bash
-ros2 launch patrol_robot_navigation simulazione.launch.py
+ros2 launch patrol_robot_simulation simulation.launch.py
 ```
 
 Terminal 2 (new terminal, same container). From the repository root:
@@ -128,58 +80,27 @@ Terminal 2 (new terminal, same container). From the repository root:
 cd docker_ws
 ./terminal.sh
 source install/setup.bash
-ros2 launch patrol_robot_navigation teleop_ps4.launch.py
-```
-
-Hold L1 to move the robot.
-
-### 3. Driving the Robot with the Keyboard (No Controller)
-
-Without a controller, the container will probably not start. If `compose.override.yaml` exists, disable it with this command in WSL, from `docker_ws`:
-
-```bash
-mv compose.override.yaml compose.override.yaml.off
-```
-
-Terminal 1 (container):
-
-```bash
-cd docker_ws
-./terminal.sh
-source install/setup.bash
-ros2 launch patrol_robot_navigation simulazione.launch.py
-```
-
-Terminal 2 (new terminal, with the container already running):
-
-```bash
-cd docker_ws
-./terminal.sh
-source install/setup.bash
 ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -p stamped:=true -r cmd_vel:=cmd_vel_keyboard
 ```
 
-### 4. Navigating the 9 Waypoints
+### 2. Patrolling the 9 Waypoints
 
-Neither teleop nor a controller is needed. The launch file also starts the simulation, opening Gazebo and RViz. If the simulation from section 2 or 3 is still running, close it first with Ctrl+C.
+No keyboard is needed. The launch file also starts Gazebo and RViz, so if SLAM from section 2 is still running, close it first with Ctrl+C.
 
-Terminal 1 (container):
+Terminal 1. From the repository root:
 
 ```bash
+cd docker_ws
+./terminal.sh
 source install/setup.bash
 ros2 launch patrol_robot_navigation patrol.launch.py bt:=true
 ```
 
-Terminal 2 (new terminal). From the repository root:
+Terminal 2 (optional, new terminal). Once the robot has started moving, print the waypoint it is heading to:
 
 ```bash
 cd docker_ws
 ./terminal.sh
 source install/setup.bash
-```
-
-Once the robot has started moving, print the waypoint it is heading to:
-
-```bash
 ros2 topic echo /patrol/current_waypoint
 ```
