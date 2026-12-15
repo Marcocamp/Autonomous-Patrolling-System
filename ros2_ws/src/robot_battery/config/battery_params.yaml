@@ -1,0 +1,11 @@
+battery_node:
+  ros__parameters:
+    use_sim_time: true
+    consumo_per_metro: 1.0
+    consumo_per_secondo: 0.0
+    velocita_ricarica: 5.0
+    batteria_iniziale: 100.0
+    batteria_ripartenza: 100.0
+    soglia_critica: 10.0
+    margine: 1.2
+    riserva: 2.0

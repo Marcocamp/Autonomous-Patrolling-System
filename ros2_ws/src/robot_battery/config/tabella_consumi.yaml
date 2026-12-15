@@ -1,0 +1,22 @@
+mondo: magazzino
+data: "2026-12-11"
+c: 1.0
+m: 1.2
+riserva: 2.0
+tratti:
+  - {da: 1, a: 2, tipo: giro_e_ripartenza, distanza_andata_m: 2.77, distanza_ritorno_m: 2.77, batteria_andata: 2.77, batteria_ritorno: 2.77, batteria_necessaria: 8.6}
+  - {da: 2, a: 3, tipo: giro, distanza_andata_m: 5.30, distanza_ritorno_m: 8.07, batteria_andata: 5.30, batteria_ritorno: 8.07, batteria_necessaria: 18.0}
+  - {da: 3, a: 4, tipo: giro, distanza_andata_m: 8.08, distanza_ritorno_m: 16.15, batteria_andata: 8.08, batteria_ritorno: 16.15, batteria_necessaria: 31.1}
+  - {da: 4, a: 5, tipo: giro, distanza_andata_m: 5.30, distanza_ritorno_m: 21.45, batteria_andata: 5.30, batteria_ritorno: 21.45, batteria_necessaria: 34.1}
+  - {da: 5, a: 6, tipo: giro, distanza_andata_m: 5.55, distanza_ritorno_m: 21.46, batteria_andata: 5.55, batteria_ritorno: 21.46, batteria_necessaria: 34.4}
+  - {da: 6, a: 7, tipo: giro, distanza_andata_m: 5.30, distanza_ritorno_m: 16.16, batteria_andata: 5.30, batteria_ritorno: 16.16, batteria_necessaria: 27.8}
+  - {da: 7, a: 8, tipo: giro, distanza_andata_m: 8.08, distanza_ritorno_m: 8.08, batteria_andata: 8.08, batteria_ritorno: 8.08, batteria_necessaria: 21.4}
+  - {da: 8, a: 9, tipo: giro, distanza_andata_m: 5.30, distanza_ritorno_m: 2.78, batteria_andata: 5.30, batteria_ritorno: 2.78, batteria_necessaria: 11.7}
+  - {da: 9, a: 1, tipo: giro, distanza_andata_m: 2.78, distanza_ritorno_m: 0.00, batteria_andata: 2.78, batteria_ritorno: 0.00, batteria_necessaria: 5.3}
+  - {da: 1, a: 3, tipo: ripartenza, distanza_andata_m: 8.07, distanza_ritorno_m: 8.07, batteria_andata: 8.07, batteria_ritorno: 8.07, batteria_necessaria: 21.4}
+  - {da: 1, a: 4, tipo: ripartenza, distanza_andata_m: 16.15, distanza_ritorno_m: 16.15, batteria_andata: 16.15, batteria_ritorno: 16.15, batteria_necessaria: 40.8}
+  - {da: 1, a: 5, tipo: ripartenza, distanza_andata_m: 21.45, distanza_ritorno_m: 21.45, batteria_andata: 21.45, batteria_ritorno: 21.45, batteria_necessaria: 53.5}
+  - {da: 1, a: 6, tipo: ripartenza, distanza_andata_m: 21.46, distanza_ritorno_m: 21.46, batteria_andata: 21.46, batteria_ritorno: 21.46, batteria_necessaria: 53.5}
+  - {da: 1, a: 7, tipo: ripartenza, distanza_andata_m: 16.16, distanza_ritorno_m: 16.16, batteria_andata: 16.16, batteria_ritorno: 16.16, batteria_necessaria: 40.8}
+  - {da: 1, a: 8, tipo: ripartenza, distanza_andata_m: 8.08, distanza_ritorno_m: 8.08, batteria_andata: 8.08, batteria_ritorno: 8.08, batteria_necessaria: 21.4}
+  - {da: 1, a: 9, tipo: ripartenza, distanza_andata_m: 2.78, distanza_ritorno_m: 2.78, batteria_andata: 2.78, batteria_ritorno: 2.78, batteria_necessaria: 8.7}
